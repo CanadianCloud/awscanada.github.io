@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Clock3, MapPin, Menu, X } from 'lucide-react'
 import eventsData from '../../events.json'
+import type { Event as CommunityEvent } from './sections/UpcomingEvents'
 import Logo from './Logo'
 import Photo from './Photo'
 import { photos } from '../assets/optimized/photos'
@@ -14,7 +15,7 @@ import Gallery from './sections/Gallery'
 import Partners from './sections/Partners'
 import Sponsors from './sections/Sponsors'
 
-const COMMUNITY_CHAT = 'https://chat.whatsapp.com/D74a4GrpOwiBlFJei8Hk12'
+const COMMUNITY_CHAT = '/whatsapp.html'
 const links = [['Events', '#events'], ['Our Community', '#community'], ['Community Day', '#community-day'], ['Get Involved', '#get-involved']]
 const waysToHelp = [
   { title: 'Speak', label: 'Share Your Voice', number: '01', text: 'We’re looking for passionate speakers to inspire our AWS community.', href: 'https://tally.so/r/wv79vQ', action: 'Share your idea' },
@@ -57,10 +58,12 @@ function Hero() {
   </>
 }
 
+const communityEvents: CommunityEvent[] = eventsData
+
 function Events() {
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => { const timer = window.setInterval(() => setNow(Date.now()), 60_000); return () => window.clearInterval(timer) }, [])
-  const events = eventsData.filter(event => new Date(event.endAt || event.startAt).getTime() > now).sort((a, b) => Date.parse(a.startAt) - Date.parse(b.startAt))
+  const events = communityEvents.filter(event => new Date(event.endAt || event.startAt).getTime() > now).sort((a, b) => Date.parse(a.startAt) - Date.parse(b.startAt))
   return <section id="events" className="events-section shell section-space" aria-labelledby="events-title">
     <div className="events-intro"><p className="eyebrow section-index">01 / Upcoming events</p><h2 id="events-title" className="display-heading">Make room <br />in your <br />calendar.</h2><span className="short-rule" /><p>Check out the upcoming events and get involved. Your participation makes a difference!</p><a href="https://luma.com/awsvan" target="_blank" rel="noopener noreferrer" className="text-link">View our calendar <ArrowRight size={18} /></a></div>
     <div className="event-list">{events.length ? events.map((event, index) => {

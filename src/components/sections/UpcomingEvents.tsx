@@ -1,7 +1,7 @@
 import eventsData from '../../../events.json';
 
 // Type definition for events from events.json
-interface Event {
+export interface Event {
   id: string;
   title: string;
   date: string;
